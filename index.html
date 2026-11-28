@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sauveer Sinha · UX / Product Designer</title>
+<meta name="description" content="Sauveer Sinha, UX / Product Designer in Milan. Save my contact, see my work, say hi.">
+<meta property="og:title" content="Sauveer Sinha · UX / Product Designer">
+<meta property="og:description" content="Save my contact, see my work, say hi.">
+<meta property="og:image" content="https://sauv123.github.io/card/headshot.jpg">
+<meta name="theme-color" content="#e3e3e3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Elms+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e3e3e3;      /* the exact grey behind the headshot, so the photo melts into the page */
+    --ink: #0e1733;     /* navy, from the shirt */
+    --paper: #f6f6f4;
+    --accent: #2d5bff;  /* cobalt: one bright signal colour against the grey and navy */
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Elms Sans", system-ui, sans-serif;
+    letter-spacing: .02em;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  main {
+    min-height: 100svh;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+  }
+
+  .photo {
+    position: relative;
+    height: min(28svh, 300px);
+    min-height: 170px;
+    margin-top: 10px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .photo img {
+    width: 100%; height: 100%;
+    object-fit: contain; object-position: 0% 100%;   /* whole head shows; the photo's grey is the page grey, so no edge */
+    display: block;
+  }
+  .chip {
+    align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 12px; border-radius: 999px;
+    background: var(--paper); color: var(--ink);
+    font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+  .who { padding: 18px 4px 16px; }
+  h1 {
+    font-size: clamp(42px, 14vw, 62px);
+    font-weight: 900;
+    line-height: .9;
+    letter-spacing: -.025em;
+    text-transform: uppercase;
+  }
+  h1 .line { display: block; overflow: hidden; }
+  h1 .line span { display: block; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .name {
+    margin-top: 14px;
+  }
+  .name strong { display: block; font-size: 22px; font-weight: 700; letter-spacing: 0; }
+  .name span { display: block; margin-top: 4px; font-size: 13px; opacity: .62; }
+
+  .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; }
+  a.btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 52px; padding: 0 18px;
+    border-radius: 18px;
+    background: var(--paper); color: var(--ink);
+    text-decoration: none; font-size: 16px; font-weight: 700;
+    transition: transform .12s ease;
+  }
+  a.btn:active { transform: scale(.97); }
+  a.btn svg { width: 20px; height: 20px; flex: none; }
+  a.primary {
+    grid-column: 1 / -1; min-height: 68px;
+    background: var(--ink); color: var(--paper); font-size: 18px;
+  }
+  a.primary small { display: block; font-size: 12px; font-weight: 500; opacity: .6; margin-top: 3px; letter-spacing: .03em; }
+  a.primary .ico { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; flex: none; }
+  a.primary .ico svg { width: 18px; height: 18px; color: #fff; }
+  a.wide { grid-column: 1 / -1; }
+  a.mini {
+    flex-direction: column; justify-content: center; gap: 6px;
+    min-height: 60px; padding: 0 6px; font-size: 13px;
+  }
+  a.primary .label { display: block; }
+  a.primary.done .ico { background: #0a66c2; }   /* LinkedIn blue once the contact is saved */
+  .saved { display: none; font-size: 12px; font-weight: 700; color: #9db3ff; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+  a.primary.done .saved { display: block; }
+
+  /* Hidden only until GSAP takes over; if the script never loads, the fallback below shows everything. */
+  html.js .rv { visibility: hidden; }
+  @media (prefers-reduced-motion: reduce) { html.js .rv { visibility: visible; } a.btn { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <span class="chip rv"><i></i>Open to work · Milan</span>
+  <figure class="photo rv">
+    <img src="headshot.jpg" alt="Sauveer Sinha" width="800" height="800">
+  </figure>
+
+  <section class="who">
+    <h1 aria-label="UX / Product Designer">
+      <span class="line"><span class="rv">UX <em>/</em></span></span>
+      <span class="line"><span class="rv">Product</span></span>
+      <span class="line"><span class="rv">Designer</span></span>
+    </h1>
+    <p class="name rv"><strong>Sauveer Sinha</strong><span>MA at NABA · B2C, fintech, AI</span></p>
+  </section>
+
+  <nav class="actions">
+    <a class="btn primary rv" id="save" href="sauveer.vcf" download="Sauveer Sinha.vcf">
+      <span class="label"><span class="saved">✓ Contact saved</span><span class="t">Save my contact</span><small>Phone, email, LinkedIn &amp; portfolio</small></span>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg></span>
+    </a>
+    <a class="btn wide rv" href="https://sauveer.com" target="_blank" rel="noopener">
+      See my work
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+    <a class="btn mini rv" href="https://www.linkedin.com/in/sauveer/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.07c0-1.21-.02-2.77-1.69-2.77-1.69 0-1.95 1.32-1.95 2.68V21h-4z"/></svg>LinkedIn</a>
+    <a class="btn mini rv" href="https://wa.me/393508124320?text=Hi%20Sauveer%2C%20we%20just%20met%20at%20the%20event!" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.64.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.85 2.04 4.76 4.76 0 0 0 1 2.53c.12.16 1.75 2.67 4.24 3.75 1.58.68 2.2.74 2.99.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>WhatsApp</a>
+    <a class="btn mini rv" href="mailto:sauveersinha@gmail.com?subject=We%20met%20at%20the%20event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+  </nav>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!window.gsap || reduce) { root.classList.remove('js'); return; }
+
+    gsap.set('.rv', { visibility: 'visible' });
+    var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    tl.from('.photo', { clipPath: 'inset(100% 0% 0% 0%)', duration: 0.9, ease: 'power4.inOut' })
+      .from('.photo img', { scale: 1.15, duration: 1.4 }, '<')
+      .from('.chip', { y: -10, autoAlpha: 0, duration: 0.5 }, '-=0.7')
+      .from('h1 .line > span', { yPercent: 110, duration: 0.8, stagger: 0.08 }, '-=0.9')
+      .from('.name', { y: 12, autoAlpha: 0, duration: 0.6 }, '-=0.45')
+      .from('.actions .btn', { y: 24, autoAlpha: 0, duration: 0.6, stagger: 0.06 }, '-=0.4')
+      // a single nudge on the main button once everything has landed, so the eye goes there
+      .to('.primary .ico', { scale: 1.18, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.inOut' }, '+=0.2');
+    // Safety net: if the phone stalls animation frames (low-power mode, slow network), jump to the finished card.
+    setTimeout(function () { if (tl.progress() < 1) tl.progress(1); }, 3000);
+  })();
+  setTimeout(function () { document.documentElement.classList.remove('js'); }, 3000);
+
+  // Step 2: once the contact is saved, the same button becomes "Connect on LinkedIn".
+  // LinkedIn doesn't let any site send a connection request for someone, so the best we can do
+  // is put their thumb right on your profile, where Connect is one more tap.
+  (function () {
+    var btn = document.getElementById('save');
+    var LINKEDIN = 'https://www.linkedin.com/in/sauveer/';
+    var ICON_LI = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.07c0-1.21-.02-2.77-1.69-2.77-1.69 0-1.95 1.32-1.95 2.68V21h-4z"/></svg>';
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('done')) return;          // second tap: just follow the LinkedIn link
+      setTimeout(function () {                               // let the download start before swapping
+        btn.classList.add('done');
+        btn.removeAttribute('download');
+        btn.href = LINKEDIN; btn.target = '_blank'; btn.rel = 'noopener';
+        btn.querySelector('.t').textContent = 'Now connect on LinkedIn';
+        btn.querySelector('small').textContent = 'Opens my profile, tap Connect';
+        btn.querySelector('.ico').innerHTML = ICON_LI;
+        if (window.gsap) { var tw = gsap.from(btn.querySelectorAll('.label > *, .ico'), { y: 10, autoAlpha: 0, duration: 0.45, stagger: 0.06, ease: 'power3.out' }); setTimeout(function () { tw.progress(1); }, 900); }
+      }, 600);
+    });
+  })();
+</script>
+</body>
+</html>
